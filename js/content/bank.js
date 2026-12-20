@@ -6415,17 +6415,6 @@ const TACTICS_GENERAL = `
   <li>Stuck for 10 minutes → write down where you are (a comment), move on, come back.</li>
   <li>When a test fails: read the first differing line, then trace <b>that</b> input — do not rewrite the whole function.</li>
 </ul>`;
-const TACTICS_TRAPS = `
-<h4>Your own repeat mistakes</h4>
-<ul>
-  <li><code>root</code> instead of <code>r</code> inside the recursive helper (infinite recursion on any tree with 2 levels).</li>
-  <li>The recursive call's return value is thrown away (<code>f(r->left);</code> instead of using / returning it).</li>
-  <li><code>n++</code> or <code>(*n)++</code> passed to an <code>int&amp;</code>; <code>return expr;</code> in a void function.</li>
-  <li><code>.</code> vs <code>-&gt;</code> on pointers; a missing <code>*</code> in a pointer declaration; <code>template &lt;class T&gt;</code> above member definitions.</li>
-  <li>The loop postcondition: <code>p-&gt;next != NULL</code> vs <code>p != NULL</code> — say where p is when the loop ends.</li>
-  <li>Dummy head/tail lists: empty is <code>head-&gt;next == tail</code>, the first real node is <code>head-&gt;next</code>.</li>
-  <li>Missing empty / not-found guard; one side of a coupled pointer pair not updated.</li>
-</ul>`;
 function tacticsHTML(lab, focus) {
   const cards = Object.entries(PATTERNS).filter(([, p]) => p.lab === lab).map(([id, p]) => {
     const ex = (typeof BANK !== 'undefined' ? BANK : []).filter(q => !/^bug-/.test(q.id) && patternsFor(q).includes(id) && (q.lab || 1) === lab).slice(0, 6);
@@ -6436,7 +6425,7 @@ function tacticsHTML(lab, focus) {
       <div><b>Traps:</b><ul>${p.traps.map(t => `<li>${escT(t)}</li>`).join('')}</ul></div>
       ${ex.length ? `<div class="muted">Practice: ${ex.map(q => `<button class="lnk" type="button" data-mq="${q.id}">${escT(q.title)}</button>`).join(' · ')}</div>` : ''}</details>`;
   }).join('');
-  return `<div class="guide tactics">${TACTICS_GENERAL}<h4>Pattern catalogue — Lab ${lab}</h4><p class="muted">Recognise the pattern from the question text ("when you see…"), and you have the skeleton.</p>${cards}${TACTICS_TRAPS}</div>`;
+  return `<div class="guide tactics">${TACTICS_GENERAL}<h4>Pattern catalogue — Lab ${lab}</h4><p class="muted">Recognise the pattern from the question text ("when you see…"), and you have the skeleton.</p>${cards}</div>`;
 }
 
 
