@@ -1,0 +1,13 @@
+{
+  "name": "nodewise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "In-browser C++ data-structures practice: editor, auto-graded tests, memory checks and a pointer visualizer. No sign-up.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "gen": "node tools/gen-expected.js",
+    "check": "node tools/gen-expected.js --check && node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

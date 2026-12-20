@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nodewise · C++ data structures practice</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<nav class="nav">
+  <button class="burger" id="btn-index" type="button" title="Question index" aria-label="Question index">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#333" stroke-width="2" fill="none"/></svg>
+  </button>
+  <span class="site"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="8" cy="15" r="5" fill="none" stroke="#0f766e" stroke-width="2.5"/><circle cx="22" cy="8" r="4" fill="#0f766e"/><circle cx="22" cy="22" r="4" fill="#0f766e"/><path d="M12 13l6-3M12 17l6 3" stroke="#0f766e" stroke-width="2"/></svg>Nodewise</span>
+  <span class="labtabs" id="labtabs"></span>
+  <span class="ntitle"><span class="qt" id="q-title"></span><button class="qstar" id="q-star" type="button" aria-pressed="false" title="Star this question to revisit it">☆</button><span class="qmeta" id="q-dates"></span></span>
+  <span class="crumbs" id="crumbs" hidden></span>
+  <span class="sync" id="sync" title="Your code and progress stay in this browser (localStorage). Nothing is sent anywhere.">Saved in this browser</span>
+  <button class="navbtn learn" id="btn-learn" type="button" title="Short interactive lessons: hashing and graphs, step by step">Learn</button>
+  <button class="navbtn" id="btn-tactics" type="button" title="How to think before you code: steps, patterns, when to call other functions">Tactics</button>
+  <button class="navbtn" id="btn-guide" type="button" title="How this site works">Guide</button>
+  <button class="navbtn" id="btn-mist" type="button" title="Your mistakes across all questions">Mistake log</button>
+  <a class="navbtn" id="btn-feedback" href="https://github.com/smt445/nodewise/issues/new/choose" target="_blank" rel="noopener" title="Report a bug or suggest a question on GitHub">Feedback</a>
+  <span class="progress" title="Questions with a full grade"><span class="bar"><span id="pbar"></span></span><span id="ptext"></span></span>
+</nav>
+<div class="act" id="act" hidden></div>
+<div id="scrim"></div>
+<aside class="drawer" aria-label="Question index">
+  <div class="drawer-h"><span>Question index</span><button class="sbtn" id="btn-index-close" type="button">Close</button></div>
+  <div class="drawer-s"><input id="filter" type="search" placeholder="Filter: reverse, dummy, queue, rule of three…" aria-label="Filter questions"><label class="fchk"><input type="checkbox" id="f-star"> ★ Starred only</label><label class="fchk"><input type="checkbox" id="f-todo"> Not passed yet</label><button class="sbtn bugmode" id="btn-bugs" type="button" title="Broken programs: find the bug, then fix it">Find-the-bug mode</button></div>
+  <div class="drawer-b" id="index"></div>
+</aside>
+
+<div class="ide" id="ide">
+  <div class="toolbar" role="toolbar" aria-label="Editor actions">
+    <button class="tb" id="tb-save" type="button" title="Save (Ctrl+S)" aria-label="Save"><svg viewBox="0 0 20 20"><path d="M3 3h11l3 3v11H3z" fill="none" stroke="#444" stroke-width="1.6"/><path d="M6 3v5h7V3M6 17v-5h8v5" fill="none" stroke="#444" stroke-width="1.6"/></svg></button>
+    <button class="tb" id="tb-reset" type="button" title="Reset this file to the starter code" aria-label="Reset file"><svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 2-4.5" fill="none" stroke="#444" stroke-width="1.7"/><path d="M3 3v4h4" fill="none" stroke="#444" stroke-width="1.7"/></svg></button>
+    <span class="tsep"></span>
+    <button class="tb eval" id="tb-eval" type="button" title="Evaluate (Ctrl+Enter)" aria-label="Evaluate"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="none" stroke="#2a6b26" stroke-width="1.7"/><path d="M6 10l3 3 5-6" fill="none" stroke="#2a6b26" stroke-width="2"/></svg><span class="lbl">Evaluate</span></button>
+    <button class="tb" id="tb-viz" type="button" title="Visualizer: step through a test and watch the pointers" aria-label="Visualizer"><svg viewBox="0 0 20 20"><rect x="1.5" y="7" width="5" height="5" fill="none" stroke="#2350c2" stroke-width="1.5"/><rect x="13.5" y="7" width="5" height="5" fill="none" stroke="#2350c2" stroke-width="1.5"/><path d="M6.5 9.5h6" stroke="#2350c2" stroke-width="1.5"/><path d="M11 7.5l2 2-2 2" fill="none" stroke="#2350c2" stroke-width="1.5"/></svg><span class="lbl">Visualize</span></button>
+    <button class="tb" id="tb-bugline" type="button" hidden title="Is the bug on the line under the cursor?"><span class="lbl">🎯 Is it this line?</span></button>
+    <button class="tb" id="tb-run" type="button" title="Run my test: your own main() in my_test.cpp (not graded)" aria-label="Run my test"><svg viewBox="0 0 20 20"><path d="M6 4v12l10-6z" fill="#2a6b26"/></svg><span class="lbl">Run my test</span></button>
+    <button class="tb" id="tb-hint" type="button" title="Next hint" aria-label="Hint"><svg viewBox="0 0 20 20"><path d="M10 2a5.5 5.5 0 0 0-3.2 10c.6.5.9 1 .9 1.7V15h4.6v-1.3c0-.7.3-1.2.9-1.7A5.5 5.5 0 0 0 10 2z" fill="none" stroke="#a96b00" stroke-width="1.5"/><path d="M8 17.5h4" stroke="#a96b00" stroke-width="1.5"/></svg><span class="lbl">Hint</span></button>
+    <button class="tb" id="tb-sol" type="button" title="Show the reference solution" aria-label="Solution"><svg viewBox="0 0 20 20"><path d="M1.5 10S5 4 10 4s8.5 6 8.5 6-3.5 6-8.5 6-8.5-6-8.5-6z" fill="none" stroke="#444" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="none" stroke="#444" stroke-width="1.5"/></svg></button>
+    <button class="tb" id="tb-exam" type="button" aria-pressed="false" title="Exam mode: only what a plain auto-grader shows (grade, PASS/FAIL, Segmentation fault). No messages, no visualizer."><svg viewBox="0 0 20 20"><rect x="4" y="2.5" width="12" height="15" rx="1.5" fill="none" stroke="#444" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#444" stroke-width="1.5"/></svg><span class="lbl">Exam mode</span></button>
+    <span class="tsep"></span>
+    <button class="tb" id="tb-prev" type="button" title="Previous question" aria-label="Previous question"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="#444" stroke-width="1.8"/></svg></button>
+    <span class="navpos" id="navpos">–</span>
+    <span class="examclock" id="examclock" hidden></span>
+    <button class="tb" id="tb-next" type="button" title="Next question" aria-label="Next question"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="#444" stroke-width="1.8"/></svg></button>
+    <span class="tgrow"></span>
+    <span class="gradechip" id="gradechip" hidden></span>
+    <button class="tb pane" id="tb-pl" type="button" title="Show / hide the file list (Alt+1)" aria-label="Toggle file list"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1" fill="none" stroke="#444" stroke-width="1.5"/><rect x="2.5" y="3.5" width="5" height="13" fill="#444" opacity=".35"/></svg></button>
+    <button class="tb pane" id="tb-pr" type="button" title="Show / hide the right panel (Alt+2)" aria-label="Toggle right panel"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1" fill="none" stroke="#444" stroke-width="1.5"/><rect x="11.5" y="3.5" width="6" height="13" fill="#444" opacity=".35"/></svg></button>
+    <button class="tb pane" id="tb-fs" type="button" title="Full screen question (F11-style; Esc to leave)" aria-label="Full screen"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="#444" stroke-width="1.7"/></svg></button>
+
+  </div>
+  <div class="body">
+    <div class="files">
+      <div class="files-h"><svg viewBox="0 0 20 20"><path d="M2 5h6l2 2h8v9H2z" fill="#f5c451" stroke="#b8902d"/></svg>File list</div>
+      <div id="filelist"></div>
+    </div>
+    <div class="gut" id="gut-l" title="Drag to resize · click ◀ to hide the file list"><button class="gbtn" type="button" data-pane="l" aria-label="Show or hide the file list">◀</button></div>
+    <div class="center">
+      <div class="ftabs" id="ftabs"></div>
+      <div class="edwrap" id="edwrap"><div id="ace"></div></div>
+      <div class="vsplit" id="vsplit" hidden></div>
+      <section class="viz" id="viz" hidden aria-label="Visualizer"></section>
+    </div>
+    <div class="gut" id="gut-r" title="Drag to resize · click ▶ to hide the right panel"><button class="gbtn" type="button" data-pane="r" aria-label="Show or hide the right panel">▶</button></div>
+    <div class="right">
+      <details class="sec" id="sec-comments" open><summary>Comments</summary><div class="sec-b cm" id="comments"></div></details>
+      <details class="sec" id="sec-desc" open><summary>Description</summary><div class="sec-b desc" id="desc"></div></details>
+    </div>
+  </div>
+  <div class="status"><span id="st-file"></span><span class="grow"></span><span id="st-lang">C++</span><span id="st-pos">Ln 1, Col 1</span></div>
+</div>
+<div class="modal" id="modal" hidden><div class="modal-c" role="dialog" aria-modal="true" aria-labelledby="modal-t"><div class="modal-h"><span id="modal-t"></span><button class="sbtn" id="modal-x" type="button">Close</button></div><div class="modal-b" id="modal-b"></div></div></div>
+
+<script src="vendor/ace/ace.js"></script>
+<script src="js/engine/parser.js"></script>
+<script src="js/engine/typecheck.js"></script>
+<script src="js/engine/interp.js"></script>
+<script src="js/engine/grader.js"></script>
+<script src="js/content/bank.js"></script>
+<script src="js/content/expected.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/doctor.js"></script>
+<script src="js/progress-io.js"></script>
+<script src="js/app.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/counter.js"></script>
+</body>
+</html>

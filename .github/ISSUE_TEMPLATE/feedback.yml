@@ -1,0 +1,20 @@
+name: Feedback or bug
+description: A wrong test, an unclear question, a crash, or an idea
+labels: [feedback]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Which question?
+      description: The title shown above the editor, if it is about one question.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g. Firefox 133 on Windows
