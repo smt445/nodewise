@@ -6425,7 +6425,7 @@ function tacticsHTML(lab, focus) {
       <div><b>Traps:</b><ul>${p.traps.map(t => `<li>${escT(t)}</li>`).join('')}</ul></div>
       ${ex.length ? `<div class="muted">Practice: ${ex.map(q => `<button class="lnk" type="button" data-mq="${q.id}">${escT(q.title)}</button>`).join(' · ')}</div>` : ''}</details>`;
   }).join('');
-  return `<div class="guide tactics">${TACTICS_GENERAL}<h4>Pattern catalogue — Lab ${lab}</h4><p class="muted">Recognise the pattern from the question text ("when you see…"), and you have the skeleton.</p>${cards}</div>`;
+  return `<div class="guide tactics">${TACTICS_GENERAL}<h4>Pattern catalogue — ${({ 1: 'Lists &amp; ADTs', 2: 'Trees', 3: 'Hashing &amp; Graphs' })[lab] || ''}</h4><p class="muted">Recognise the pattern from the question text ("when you see…"), and you have the skeleton.</p>${cards}</div>`;
 }
 
 
