@@ -2,6 +2,8 @@
 
 **Practice C++ data structures in the browser: write the code, run the tests, see the pointers.**
 
+### ▶ [Try it live: smt445.github.io/nodewise](https://smt445.github.io/nodewise/)
+
 Nodewise is a free, open-source practice site for linked lists, stacks, queues, binary trees, search trees, AVL trees, hashing and graphs. Everything runs in your browser. There is no sign-up and no server: your code and progress are saved in your own browser only.
 
 <!-- demo.gif goes here once recorded -->
