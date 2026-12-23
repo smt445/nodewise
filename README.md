@@ -37,6 +37,8 @@ js/app.js               the editor page
 js/learn.js             lessons
 js/progress-io.js       progress export / import (in progress)
 js/counter.js           optional privacy-friendly page-view counter (off by default)
+js/sync.js              optional cloud sync of progress (GitHub sign-in via Supabase, off by default)
+supabase/schema.sql     the table and its row level security rules
 ```
 
 The scripts are plain classic scripts with no build step, so the site is just static files.
@@ -72,10 +74,22 @@ The suite checks the interpreter, runs every reference solution against its test
 
 ## Privacy
 
-- No accounts, no cookies, no analytics by default.
+- No account needed. Cloud sync is optional; without it there are no cookies and nothing about you is stored anywhere but your browser.
 - Code and progress live in your browser's `localStorage` under keys that start with `nodewise:`.
 - Fonts and the editor are served from this repository, not from a CDN.
+- **If you sign in to sync**, the site's Supabase project stores your GitHub username and email (for sign-in, kept by Supabase Auth) and one copy of your saved progress. The database only lets each account read and write its own row (row level security, see `supabase/schema.sql`). Signing out leaves your progress in the browser. **Delete cloud copy** removes your progress from the cloud; to remove the sign-in record as well, open an issue.
 - If the optional counter in `js/counter.js` is turned on, each page load sends one request with the page path only. Visitors with Do Not Track or Global Privacy Control turned on are not counted.
+
+## Cloud sync (optional)
+
+Signed-in users can continue on another device. Sync is off until `SUPABASE_URL` and `SUPABASE_KEY` are set in `js/sync.js`. To run your own copy:
+
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
+2. Create a GitHub OAuth app whose callback URL is the one Supabase shows under Authentication → Providers → GitHub, and enable that provider.
+3. Add your site's address to Authentication → URL Configuration.
+4. Put the project URL and the **anon / publishable** key in `js/sync.js`. Never the secret / service_role key: `npm test` fails if one appears.
+
+Sync copies the `nodewise:` keys of localStorage as one snapshot. When both this browser and the cloud changed since the last sync, the user is asked which copy to keep.
 
 ## Feedback
 
@@ -86,6 +100,7 @@ Found a wrong test, a confusing statement or a crash? Use the **Feedback** butto
 Built with help from [Claude](https://claude.ai), Anthropic's AI assistant.
 
 - [Ace](https://ace.c9.io/) code editor (BSD licence), in `vendor/ace/`
+- [supabase-js](https://github.com/supabase/supabase-js) (MIT licence), in `vendor/supabase/`
 - [Inter](https://rsms.me/inter/), [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [IBM Plex Mono](https://github.com/IBM/plex) fonts (SIL Open Font License), in `vendor/fonts/`
 
 ## License
